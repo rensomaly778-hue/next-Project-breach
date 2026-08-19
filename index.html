@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Morrow is a calmer way to plan the work that matters.">
+	<title>Morrow | Make room for better work</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+	<!--
+		:root {
+			--ink: #17221e;
+			--muted: #6d7973;
+			--paper: #f7f5ef;
+			--panel: #e5eee7;
+			--coral: #f06c52;
+			--coral-dark: #d9513d;
+			--yellow: #f4cb68;
+			--line: #d5ded7;
+			--white: #fffefa;
+			--shadow: 0 24px 70px rgba(23, 34, 30, .10);
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			color: var(--ink);
+			background: var(--paper);
+			font-family: "DM Sans", sans-serif;
+		}
+		a { color: inherit; text-decoration: none; }
+		button, input { font: inherit; }
+		button { cursor: pointer; }
+		.site-header {
+			align-items: center;
+			display: flex;
+			justify-content: space-between;
+			margin: 0 auto;
+			max-width: 1240px;
+			padding: 25px 28px;
+		}
+		.logo { font: 800 27px "Syne", sans-serif; letter-spacing: -1.5px; }
+		.logo span { color: var(--coral); }
+		.main-nav { align-items: center; display: flex; gap: 30px; }
+		.nav-link { color: var(--muted); font-size: 14px; font-weight: 600; transition: color .2s; }
+		.nav-link:hover, .nav-link.active { color: var(--ink); }
+		.nav-link.active { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+		.button {
+			border: 0;
+			border-radius: 999px;
+			display: inline-flex;
+			font-size: 14px;
+			font-weight: 700;
+			justify-content: center;
+			padding: 14px 22px;
+			transition: background .2s, transform .2s;
+		}
+		.button:hover { transform: translateY(-2px); }
+		.button-primary { background: var(--coral); color: white; }
+		.button-primary:hover { background: var(--coral-dark); }
+		.button-dark { background: var(--ink); color: white; }
+		.button-ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+		.menu-button { background: none; border: 0; display: none; font-size: 24px; }
+
+		.view { display: none; min-height: calc(100vh - 86px); }
+		.view.active { animation: appear .4s ease both; display: block; }
+		@keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+		.hero {
+			display: grid;
+			gap: 50px;
+			grid-template-columns: 1.04fr .96fr;
+			margin: 0 auto;
+			max-width: 1240px;
+			padding: 78px 28px 100px;
+		}
+		.eyebrow { color: var(--coral-dark); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+		h1, h2, h3 { font-family: "Syne", sans-serif; letter-spacing: -2.5px; margin: 0; }
+		h1 { font-size: clamp(52px, 7vw, 88px); line-height: .96; max-width: 700px; }
+		h1 em { color: var(--coral); font-style: normal; }
+		.hero-copy { align-self: center; }
+		.hero-copy p { color: var(--muted); font-size: 18px; line-height: 1.6; margin: 28px 0 33px; max-width: 470px; }
+		.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+		.hero-art { align-items: center; background: var(--panel); border-radius: 42% 58% 52% 48% / 42% 43% 57% 58%; display: flex; min-height: 480px; overflow: hidden; padding: 45px; position: relative; }
+		.hero-art::before { background: var(--yellow); border-radius: 50%; content: ""; height: 145px; position: absolute; right: 4%; top: 6%; width: 145px; }
+		.hero-art::after { border: 2px solid rgba(23,34,30,.18); border-radius: 50%; content: ""; height: 220px; left: -60px; position: absolute; top: 24%; width: 220px; }
+		.planner { background: var(--white); border-radius: 18px; box-shadow: var(--shadow); margin: auto; padding: 24px; position: relative; transform: rotate(-4deg); width: min(100%, 380px); z-index: 1; }
+		.planner-top { align-items: center; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding-bottom: 18px; }
+		.planner-top strong { font: 700 20px "Syne", sans-serif; }
+		.date { color: var(--muted); font-size: 11px; }
+		.task { align-items: center; border-bottom: 1px solid #edf0eb; display: flex; gap: 12px; padding: 17px 0; }
+		.task:last-child { border-bottom: 0; }
+		.check { align-items: center; border: 1.5px solid var(--coral); border-radius: 50%; color: var(--coral); display: flex; font-size: 12px; height: 22px; justify-content: center; width: 22px; }
+		.task.done { color: #9da7a0; text-decoration: line-through; }
+		.task small { color: var(--muted); display: block; font-size: 10px; margin-top: 3px; text-decoration: none; }
+		.promise { background: var(--ink); color: white; padding: 80px max(28px, calc((100% - 1184px) / 2)); }
+		.promise-inner { align-items: end; display: flex; justify-content: space-between; gap: 30px; }
+		.promise h2 { font-size: clamp(35px, 5vw, 58px); line-height: 1; max-width: 600px; }
+		.promise p { color: #b6c2ba; line-height: 1.6; max-width: 340px; }
+
+		.about-layout { margin: 0 auto; max-width: 1000px; padding: 82px 28px 100px; }
+		.about-layout h1 { max-width: 800px; }
+		.about-layout > p { color: var(--muted); font-size: 20px; line-height: 1.6; margin: 30px 0 68px; max-width: 640px; }
+		.values { border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); }
+		.value { border-right: 1px solid var(--line); padding: 28px 25px 10px 0; }
+		.value + .value { padding-left: 25px; }
+		.value:last-child { border: 0; }
+		.value b { color: var(--coral); font-size: 14px; }
+		.value h3 { font-size: 24px; margin: 17px 0 10px; letter-spacing: -1px; }
+		.value p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+		.auth-view { align-items: center; display: flex !important; justify-content: center; padding: 50px 28px 90px; }
+		.auth-panel { background: var(--white); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); max-width: 440px; padding: 43px; width: 100%; }
+		.auth-panel h1 { font-size: 42px; margin-top: 10px; }
+		.auth-panel > p { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 14px 0 28px; }
+		.form-group { margin: 16px 0; }
+		label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+		input { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); outline: 0; padding: 14px; width: 100%; }
+		input:focus { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(240,108,82,.12); }
+		.auth-submit { margin-top: 10px; width: 100%; }
+		.auth-switch { color: var(--muted); font-size: 13px; margin: 25px 0 0 !important; text-align: center; }
+		.auth-switch a { color: var(--coral-dark); font-weight: 700; }
+		.form-message { color: var(--coral-dark); display: none; font-size: 13px; margin-top: 14px; text-align: center; }
+
+		@media (max-width: 700px) {
+			.site-header { padding: 20px; }
+			.main-nav { background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); display: none; flex-direction: column; gap: 22px; padding: 24px; position: absolute; right: 20px; top: 67px; z-index: 5; }
+			.main-nav.open { display: flex; }
+			.menu-button { display: block; }
+			.header-cta { display: none; }
+			.hero { grid-template-columns: 1fr; padding: 55px 20px 70px; }
+			h1 { font-size: 58px; }
+			.hero-art { min-height: 360px; padding: 25px; }
+			.promise { padding: 55px 20px; }
+			.promise-inner, .values { display: block; }
+			.promise p { margin-bottom: 0; }
+			.value, .value + .value { border-bottom: 1px solid var(--line); border-right: 0; padding: 25px 0; }
+			.about-layout { padding: 55px 20px 70px; }
+			.auth-view { padding: 30px 20px 70px; }
+			.auth-panel { padding: 30px 22px; }
+		}
+	-->
+</head>
+<body>
+	<header class="site-header">
+		<a class="logo" href="#home" data-view="home">mor<span>r</span>ow.</a>
+		<nav class="main-nav" aria-label="Main navigation">
+			<a class="nav-link active" href="#home" data-view="home">Home</a>
+			<a class="nav-link" href="#about" data-view="about">About</a>
+			<a class="nav-link" href="#signin" data-view="signin">Sign in</a>
+			<a class="nav-link" href="#signup" data-view="signup">Sign up</a>
+		</nav>
+		<a class="button button-primary header-cta" href="#signup" data-view="signup">Get started</a>
+		<button class="menu-button" aria-label="Open navigation" aria-expanded="false">☰</button>
+	</header>
+
+	<main>
+		<section class="view active" id="home">
+			<div class="hero">
+				<div class="hero-copy">
+					<div class="eyebrow">A better way to begin</div>
+					<h1>Make room for <em>better</em> work.</h1>
+					<p>Morrow brings your plans, priorities, and people into one calm space, so you can spend less time organizing and more time moving forward.</p>
+					<div class="hero-actions"><a class="button button-primary" href="#signup" data-view="signup">Start for free <span aria-hidden="true">&nbsp;→</span></a><a class="button button-ghost" href="#about" data-view="about">See how it works</a></div>
+				</div>
+				<div class="hero-art" aria-label="Morrow daily planner preview">
+					<div class="planner"><div class="planner-top"><strong>Today, well spent.</strong><span class="date">MON / 24 JUNE</span></div><div class="task done"><span class="check">✓</span><div>Morning pages<small>08:00 — 08:30</small></div></div><div class="task"><span class="check"></span><div>Shape the new idea<small>09:00 — 11:00</small></div></div><div class="task"><span class="check"></span><div>Lunch with Maya<small>12:30 — 13:30</small></div></div><div class="task"><span class="check"></span><div>Close the laptop<small>17:30 — a promise</small></div></div></div>
+				</div>
+			</div>
+			<div class="promise"><div class="promise-inner"><h2>Your time deserves a point of view.</h2><p>Small rituals. Clear intentions. A thoughtful home for the work and life you are building.</p></div></div>
+		</section>
+
+		<section class="view" id="about">
+			<div class="about-layout"><div class="eyebrow">Why Morrow exists</div><h1>Plan less. <em>Live more.</em></h1><p>We believe productivity should feel like support, not pressure. Morrow is designed for people who want to do meaningful work without losing the shape of their days.</p><div class="values"><article class="value"><b>01</b><h3>Clarity over clutter</h3><p>See the few things that matter today, without a wall of noise competing for your attention.</p></article><article class="value"><b>02</b><h3>Progress with ease</h3><p>Build momentum through gentle structure and simple rituals that actually fit real life.</p></article><article class="value"><b>03</b><h3>Space to be human</h3><p>Your calendar is not your worth. Make room for rest, curiosity, and the unexpected.</p></article></div></div>
+		</section>
+
+		<section class="view auth-view" id="signin"><div class="auth-panel"><div class="eyebrow">Welcome back</div><h1>Good to see you.</h1><p>Pick up right where you left off.</p><form data-form="signin"><div class="form-group"><label for="signin-email">Email address</label><input id="signin-email" type="email" placeholder="you@example.com" required></div><div class="form-group"><label for="signin-password">Password</label><input id="signin-password" type="password" placeholder="Your password" required></div><button class="button button-dark auth-submit" type="submit">Sign in</button><div class="form-message">You're signed in. Welcome back.</div></form><p class="auth-switch">New to Morrow? <a href="#signup" data-view="signup">Create an account</a></p></div></section>
+
+		<section class="view auth-view" id="signup"><div class="auth-panel"><div class="eyebrow">Begin here</div><h1>Make your days yours.</h1><p>Join Morrow and find a calmer rhythm for your work.</p><form data-form="signup"><div class="form-group"><label for="signup-name">Your name</label><input id="signup-name" type="text" placeholder="Alex Morgan" required></div><div class="form-group"><label for="signup-email">Email address</label><input id="signup-email" type="email" placeholder="you@example.com" required></div><div class="form-group"><label for="signup-password">Create a password</label><input id="signup-password" type="password" placeholder="At least 8 characters" minlength="8" required></div><button class="button button-primary auth-submit" type="submit">Create free account</button><div class="form-message">Your account is ready. Welcome to Morrow.</div></form><p class="auth-switch">Already have an account? <a href="#signin" data-view="signin">Sign in</a></p></div></section>
+	</main>
+	<script>
+		const views = document.querySelectorAll('.view');
+		const links = document.querySelectorAll('[data-view]');
+		const menuButton = document.querySelector('.menu-button');
+		const navigation = document.querySelector('.main-nav');
+
+		function showView(viewName) {
+			views.forEach((view) => view.classList.toggle('active', view.id === viewName));
+			document.querySelectorAll('.nav-link').forEach((link) => link.classList.toggle('active', link.dataset.view === viewName));
+			navigation.classList.remove('open');
+			menuButton.setAttribute('aria-expanded', 'false');
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		}
+
+		links.forEach((link) => link.addEventListener('click', (event) => {
+			event.preventDefault();
+			const viewName = link.dataset.view;
+			history.pushState({}, '', `#${viewName}`);
+			showView(viewName);
+		}));
+		window.addEventListener('popstate', () => showView(location.hash.slice(1) || 'home'));
+		menuButton.addEventListener('click', () => {
+			const isOpen = navigation.classList.toggle('open');
+			menuButton.setAttribute('aria-expanded', isOpen);
+		});
+		document.querySelectorAll('form').forEach((form) => form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			form.querySelector('.form-message').style.display = 'block';
+		}));
+		if (location.hash && document.getElementById(location.hash.slice(1))) showView(location.hash.slice(1));
+	</script>
+</body>
+</html>
